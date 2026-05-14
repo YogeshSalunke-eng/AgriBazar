@@ -2,6 +2,9 @@ package agribazar.model;
 
 import java.util.List;
 
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+
 @lombok.Getter
 @lombok.Setter
 @lombok.AllArgsConstructor
@@ -12,6 +15,10 @@ public class Shops {
 	@jakarta.persistence.Id
 	private Long id;
 	private String name;
-	private String ownername;
+	private String shopAddress;
+	@OneToOne
+	@JoinColumn(name="user_id")
+	private User owner;
+	
 	
 }

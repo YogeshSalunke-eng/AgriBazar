@@ -1,21 +1,28 @@
-import React from "react";
+import React, { useState,useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./Productdetails.css";
 import { FaShoppingCart } from "react-icons/fa";
 import { FaStore } from "react-icons/fa";
+import ChatBox from "./ChatBox";
+import API from "../services/API";
 const Productdetails = () => {
   const location = useLocation();
   const navigate = useNavigate();
-
+  const[user,setUser]=useState("");
   const productData = location.state?.product;
 
   if (!productData) {
     return <h2>No product data found</h2>;
   }
+useEffect(() => {
+    API.get("/auth/me")
+      .then(res => setUser(res.data))
+      .catch(err => console.log(err));
 
+}, []);
   const product = productData.product;
 console.log(productData);
-console.log(product);
+console.log(productData.productId)
 
   return (
     <div className="product-details-container">
@@ -26,6 +33,8 @@ console.log(product);
       <div className="shopname">
      <h1> Product of  {productData.shops?.name}  <FaStore/></h1>
      </div>
+         <div className="products-section">
+
       <div className="product-details-card">
         
         <img
@@ -37,8 +46,11 @@ console.log(product);
         <div className="product-info">
           <h1>{product?.name}</h1>
 
-          <p className="price">₹{productData?.price}</p>
-
+<p className="price">
+  {product.price.replace(/\d+(\.\d+)?/, (match) =>
+    parseInt(match)
+  )}
+</p>
           <p className="category"><strong>Category:</strong> {product?.category}</p>
           <p className="crop"><strong>Crop:</strong> {product?.cropname}</p>
 
@@ -53,7 +65,10 @@ console.log(product);
         </div>
 </div>
       </div>
+          <ChatBox productId={productData.productId} user={user}/>
+
     </div>
+</div>
   );
 };
 

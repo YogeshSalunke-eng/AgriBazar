@@ -53,7 +53,7 @@ public class AuthServiceImpl implements agribazar.service.AuthService {
 	public LoginResponse verify(UserDto dto) {
 	    Authentication authentication = authManager.authenticate(
 	            new UsernamePasswordAuthenticationToken(
-	                    dto.getEmail(),
+	                    dto.getEmail().trim(),
 	                    dto.getPassword()
 	            )
 	    );

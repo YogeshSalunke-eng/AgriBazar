@@ -66,9 +66,9 @@ private UserRepository userRepository;
 
 	@PostMapping("/login")
 	public ResponseEntity<?> login(@RequestBody UserDto dto, HttpServletResponse response) {
-
+		System.out.println(dto.getEmail());
+		System.out.println(dto.getPassword());
 	    LoginResponse res = authService.verify(dto);
-
 	    // Cookie cookie = new Cookie("jwt", res.getToken());
 	    // cookie.setHttpOnly(true);
 	    // cookie.setPath("/");

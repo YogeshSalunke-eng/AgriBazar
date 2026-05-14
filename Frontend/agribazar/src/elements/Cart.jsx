@@ -16,7 +16,7 @@ const Cart = () => {
         const formattedItems = items.map((item) => ({
           id: item.id,
           name: item.productName,
-          price: parseFloat(item.price.replace(/[^\d.]/g, "")) || 0, 
+          price: parseInt(item.price.replace(/[^\d.]/g, "")) || 0, 
           quantity: item.quantity || 1,
           image: `https://agribazar-uploads.s3.ap-south-1.amazonaws.com/${item.imageUrl}`, 
           category: "Product", 
@@ -88,7 +88,7 @@ const handlePayment = async () => {
     alert("Cart is empty");
     return;
   }
-const amountInPaise = Math.round(totalAmount * 100);
+const amountInPaise = Math.round(totalAmount);
   try {
     const res = await API.post(`/api/payment/create-order`, null, {
   params: {
@@ -183,7 +183,7 @@ const amountInPaise = Math.round(totalAmount * 100);
           </div>
 
           <div className="cart-summary">
-            <h3>Total: ₹{totalAmount.toFixed(2)}</h3>
+            <h3>Total: ₹{Math.floor(totalAmount)}</h3>
             <button className="buy-btn"
             onClick={handlePayment}
             >Buy Now</button>

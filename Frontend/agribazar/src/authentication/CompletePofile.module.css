@@ -1,35 +1,36 @@
-.profile-container {
+.profileContainer {
   display: flex;
   justify-content: center;
   align-items: center;
+  margin: 10px 10px;
 }
 
-.profile-form {
+.profileForm {
   background: white;
   margin-top: 15px;
   padding: 30px;
   border-radius: 12px;
   width: 500px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  font-size: 14px;
 }
 
-.profile-form h2 {
+.profileform h2 {
   text-align: center;
   margin-bottom: 20px;
   color: #2e7d32;
 }
 
-.input-group {
-  margin-bottom: 15px;
+.inputGroup {
+  margin-bottom: 10px;
   display: flex;
   flex-direction: column;
 }
 
-.input-group label {
-  margin-bottom: 5px;
+.inputGroup label {
   font-weight: 600;
 }
-.input-group select {
+.inputGroup select {
   padding: 10px;
   border-radius: 6px;
   border: 1px solid #ccc;
@@ -37,28 +38,28 @@
   transition: 0.3s;
 }
 
-.input-group input {
+.inputGroup input {
   padding: 10px;
   border-radius: 6px;
   border: 1px solid #ccc;
   outline: none;
 }
 
-.input-group input:focus {
+.inputGroup input:focus {
   border-color: #4caf50;
 }
-.input-group select:focus {
+.inputGroup select:focus {
   border-color: #4caf50;
   box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
 }
 
-.shop-grid {
+.shopGrid {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.shop-card {
+.shopCard {
   padding: 10px 15px;
   border-radius: 8px;
   border: 1px solid #ccc;
@@ -67,17 +68,17 @@
   transition: 0.3s;
 }
 
-.shop-card:hover {
+.shopCard:hover {
   border-color: #4caf50;
   transform: scale(1.05);
 }
 
-.shop-card-selected {
+.shopCardSelected {
   background: #4caf50;
   color: white;
   border-color: #2e7d32;
 }
-.shop-list {
+.shopList {
   max-height: 120px;
   overflow-y: auto;
   border: 1px solid #ddd;
@@ -85,14 +86,14 @@
   border-radius: 6px;
 }
 
-.shop-item {
+.shopItem {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 5px;
 }
 
-.submit-btn {
+.submitBtn {
   width: 100%;
   padding: 10px;
   background: #4caf50;
@@ -103,7 +104,7 @@
   cursor: pointer;
 }
 
-.submit-btn:hover {
+.submitBtn:hover {
   background: #388e3c;
 }
 

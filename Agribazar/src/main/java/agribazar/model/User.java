@@ -1,8 +1,11 @@
 package agribazar.model;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.OneToOne;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 @lombok.Setter
 @lombok.Getter
 @lombok.AllArgsConstructor
@@ -23,4 +26,9 @@ private String villageName;
 private Cart cart;
 @OneToOne(mappedBy = "user",cascade = CascadeType.ALL)
 private WishList wishList;
+@OneToOne(mappedBy = "owner",cascade = CascadeType.ALL)
+private Shops shop;
+@OneToMany(mappedBy = "sender")
+@JsonIgnore
+private List<ChatMessage> messages;
 }

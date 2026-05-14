@@ -69,7 +69,8 @@ useEffect(() => {
             </select>
           </div>
 
-          <div className="nav-item">
+          <div className="nav-item"
+          onClick={()=>navigate("/trackorder")}>
             <FaTruck />
             <span>{t("track_order")}</span>
           </div>
@@ -102,15 +103,16 @@ useEffect(() => {
     </div>
 
     <div className="profile-options">
-      <button onClick={() => navigate("/orders")}>
+      <button onClick={() => navigate("/trackorder")}>
         Previous Orders
       </button>
 
       <button
         className="logout-btn"
-        onClick={() => {
-          navigate("/login");
-        }}
+         onClick={()=> {
+            localStorage.removeItem("token");
+            navigate("/login");
+          }}
       >
         Logout
       </button>

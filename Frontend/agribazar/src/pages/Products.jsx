@@ -227,8 +227,11 @@ return (
           className="product-image"
         />
         <h4>{product.product?.name}</h4>
-        <p className="price">{product.price}</p>
-        <p className="category">{product.product?.cropname}</p>
+<p className="price">
+  {product.price.replace(/\d+(\.\d+)?/, (match) =>
+    parseInt(match)
+  )}
+</p>        <p className="category">{product.product?.cropname}</p>
 
         <div className="buttons">
           <button className="view-btn"

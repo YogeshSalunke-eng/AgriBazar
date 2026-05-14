@@ -23,7 +23,7 @@ password
 navigate("/userDashboard");
  }
  else if(role==="ROLE_SELLER"){
-  navigate("/sellerDashboard");
+  navigate("/sellerdashboard");
  }
  else{
   navigate("/login");

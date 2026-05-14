@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Filters from './Filters';
+import "./pages.css";
 import Products from './Products';
 import { useLocation } from "react-router-dom";
 const Pages = ({ selectedshop,category,searchTerm}) => {

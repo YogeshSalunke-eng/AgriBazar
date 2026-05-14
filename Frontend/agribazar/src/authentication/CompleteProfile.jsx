@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import API from "../services/API";
-import "./CompletePofile.css";
+import styles from "./CompletePofile.module.css";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const CompleteProfile = () => {
@@ -9,11 +9,12 @@ const CompleteProfile = () => {
   const [villageName, setVillageName] = useState("");
   const [selectedShops, setSelectedShops] = useState([]); 
   const [error, setError] = useState("");
-
   const navigate = useNavigate();
   const location = useLocation();
   const email = location.state?.email;
 
+const seller = role === "ROLE_SELLER";
+ 
   const villages = [
     "Takli dhokeshwar",
     "Wasunde",
@@ -51,6 +52,14 @@ const CompleteProfile = () => {
         role, 
         villageName,
       });
+      if(role === "ROLE_SELLER") {
+
+   await API.post("/shops/create", {
+      email,
+      shopName,
+      shopAddress
+   });
+}
 
       if (response.status === 200) {
         navigate("/login");
@@ -61,13 +70,13 @@ const CompleteProfile = () => {
   };
 
   return (
-    <div className="profile-container">
-      <form className="profile-form" onSubmit={handleSubmit}>
+    <div className={styles.profileContainer}>
+      <form className={styles.profileForm} onSubmit={handleSubmit}>
         <h2>Complete Your Profile 🌾</h2>
 
-        {error && <p className="error">{error}</p>}
+        {error && <p className={styles.error}>{error}</p>}
 
-        <div className="input-group">
+        <div className={styles.inputGroup}>
           <label>Name</label>
           <input
             type="text"
@@ -78,15 +87,16 @@ const CompleteProfile = () => {
           />
         </div>
 
-        <div className="input-group">
+        <div className={styles.inputGroup}>
           <label>Role</label>
-          <select value={role} onChange={(e) => setRole(e.target.value)}>
+          <select value={role} onChange={(e) => 
+            setRole(e.target.value)}>
             <option value="ROLE_USER">User</option>
             <option value="ROLE_SELLER">Shop Owner</option>
           </select>
         </div>
 
-        <div className="input-group">
+        <div className={styles.inputGroup}>
           <label>Select Village</label>
           <select
             value={villageName}
@@ -102,24 +112,56 @@ const CompleteProfile = () => {
           </select>
         </div>
 
-        <div className="input-group">
+       {!seller && <div className={styles.inputGroup}>
           <label>Select Favourite Shops</label>
-          <div className="shop-grid">
+          <div className={styles.shopGrid}>
             {availableShops.map((shop) => (
               <div
                 key={shop}
-                className={`shop-card ${
-                  selectedShops.includes(shop) ? "shop-card-selected" : ""
-                }`}
+                className={`${styles.shopCard} ${
+  selectedShops.includes(shop)
+    ? styles.shopCardSelected
+    : ""
+}`}
                 onClick={() => handleShopClick(shop)} 
               >
                 {shop}
               </div>
             ))}
           </div>
+        </div>}
+
+{
+  seller &&
+  <>
+  <div className={styles.inputGroup}>
+          <label> shopname</label>
+          <input
+            type="text"
+            placeholder="Enter your shopname"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
         </div>
 
-        <button type="submit" className="submit-btn">
+        <div className={styles.inputGroup}>
+          <label>ShopAddress</label>
+          <input
+            type="text"
+            placeholder="Enter your shop address"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+        </div>
+
+
+       </> 
+}
+
+
+          <button type="submit" className={styles.submitBtn}>
           Save Profile
         </button>
       </form>

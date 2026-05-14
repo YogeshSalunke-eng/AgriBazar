@@ -79,8 +79,11 @@ const removeItem = async (item) => {
                   <p>from {item.shopname}</p>
                   </div>
                   <p className="category">{item.category}</p>
-                  <p className="price">₹{item.price}</p>
-
+<p className="price">
+  {item.price.replace(/\d+(\.\d+)?/, (match) =>
+    parseInt(match)
+  )}
+</p>
                   <button
   className="remove-btn"
   onClick={() => removeItem(item)}
