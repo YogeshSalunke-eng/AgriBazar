@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./SellerDashboard.css";
 import { useNavigate} from "react-router-dom";
 import API from "../services/API";
-
+import ProductsView from "./ProductsView";
 const SHOPS = [
   { id: 1, name: "Green Valley Agro Store", owner: "Ramesh Patil", location: "Pune, Maharashtra", joined: "Jan 2023", rating: 4.7, totalSales: 128400, orders: 342 },
   { id: 2, name: "Krishi Bhandar", owner: "Suresh Deshmukh", location: "Nashik, Maharashtra", joined: "Mar 2022", rating: 4.5, totalSales: 95600, orders: 219 },
@@ -33,7 +33,7 @@ const ORDERS_DATA = [
   { id: "ORD-2834", buyer: "Prakash Shinde", product: "Potassium Humate", qty: 5, unit: "kg", total: 1950, date: "06 May 2025", status: "processing", location: "Nashik" },
 ];
 
-const CATEGORIES = ["All", "Nutrients", "Fungicides", "Pesticides", "Equipment", "Organic", "Bio-pesticides"];
+const CATEGORIES = ["All", "Nutrients", "Fungicides", "Pesticides", "herbicides", "insecisides", "seeds"];
 
 
 
@@ -57,15 +57,25 @@ export default function SellerDashboard() {
   const [activeShop, setActiveShop] = useState(1);
   const [activeTab, setActiveTab] = useState("overview");
   const[user,setUser]=useState("");
-  const shop = SHOPS.find(s => s.id === activeShop);
+  const[shop,setShop]=useState("");
 
 
    useEffect(() => {
-    API.get("/auth/me")
+    API.get("/chat/me")
       .then(res => setUser(res.data))
-      .catch(err => console.log(err));
+      .catch(err => console.log(err.response ?.data));
 
 }, []);
+useEffect(() => {
+    API.get(`/shops/getshop/${user.email}`)
+      .then(res => setShop(res.data))
+      .catch(err => console.log(err.response ?.data));
+
+}, [user]);
+
+console.log("the shop is",shop);
+
+
 
 
   const tabs = [
@@ -84,8 +94,6 @@ export default function SellerDashboard() {
           <span className="brand-tag">Seller</span>
         </div>
 
-        {/* <ShopSelector selected={activeShop} onSelect={id => { setActiveShop(id); setActiveTab("overview"); }} /> */}
-
         <nav className="sidebar-nav">
           {tabs.map(tab => (
             <button
@@ -102,7 +110,9 @@ export default function SellerDashboard() {
 
         <div className="sidebar-footer">
           <div className="sf-seller">
-            <div className="sf-avatar">{user.name}</div>
+<div className="sf-avatar">
+  {user?.name ? user.name.charAt(0).toUpperCase() : '?'}
+</div>
             <div>
               <div className="sf-name">{user.name}</div>
               <div className="sf-role">Seller Account</div>
@@ -122,20 +132,20 @@ export default function SellerDashboard() {
         {/* Top header */}
         <header className="sd-header">
           <div className="header-left">
-            <h1 className="shop-title">{shop.name}</h1>
+            <h1 className="shop-title">{shop.shopName}</h1>
             <div className="shop-meta-row">
-              <span className="shop-loc">📍 {shop.location}</span>
-              <span className="shop-rating">⭐ {shop.rating}</span>
+              <span className="shop-loc">📍 {shop.shopAddress}</span>
+              <span className="shop-rating">⭐ 4.5</span>
               <span className={`shop-status active`}>● Active</span>
             </div>
           </div>
           <div className="header-right">
             <div className="header-stat">
-              <span className="hs-val">₹{(shop.totalSales / 1000).toFixed(1)}K</span>
+              <span className="hs-val">₹ 30.5K</span>
               <span className="hs-lab">Revenue</span>
             </div>
             <div className="header-stat">
-              <span className="hs-val">{shop.orders}</span>
+              <span className="hs-val">15</span>
               <span className="hs-lab">Orders</span>
             </div>
             <div className="notif-btn">🔔<span className="notif-dot" /></div>
@@ -155,12 +165,12 @@ export default function SellerDashboard() {
           ))}
         </div>
 
-        {/* <div className="sd-content">
-          {activeTab === "overview" && <OverviewView shop={shop} />}
-          {activeTab === "products" && <ProductsView />}
-          {activeTab === "orders" && <OrdersView />}
-          {activeTab === "account" && <AccountView shop={shop} />}
-        </div> */}
+        <div className="sd-content">
+          {/* {activeTab === "overview" && <OverviewView shop={shop} />} */}
+          {activeTab === "products" && <ProductsView shopId={shop.id}/>}
+          {/* {activeTab === "orders" && <OrdersView />}
+          {activeTab === "account" && <AccountView shop={shop} />} */}
+        </div>
       </main>
     </div>
   );
@@ -248,144 +258,7 @@ export default function SellerDashboard() {
 //   );
 // }
 
-// function ProductsView() {
-//   const [products, setProducts] = useState(PRODUCTS_DATA);
-//   const [category, setCategory] = useState("All");
-//   const [search, setSearch] = useState("");
-//   const [editId, setEditId] = useState(null);
-//   const [editData, setEditData] = useState({});
-//   const [showAdd, setShowAdd] = useState(false);
-//   const [newProduct, setNewProduct] = useState({ name: "", category: "Nutrients", price: "", stock: "", unit: "kg" });
 
-//   const filtered = products.filter(p =>
-//     (category === "All" || p.category === category) &&
-//     p.name.toLowerCase().includes(search.toLowerCase())
-//   );
-
-//   const startEdit = (p) => { setEditId(p.id); setEditData({ price: p.price, stock: p.stock }); };
-//   const saveEdit = (id) => {
-//     setProducts(prev => prev.map(p => p.id === id
-//       ? { ...p, price: Number(editData.price), stock: Number(editData.stock), status: Number(editData.stock) === 0 ? "out" : Number(editData.stock) < 15 ? "low" : "active" }
-//       : p));
-//     setEditId(null);
-//   };
-//   const deleteProduct = (id) => setProducts(prev => prev.filter(p => p.id !== id));
-//   const addProduct = () => {
-//     if (!newProduct.name || !newProduct.price || !newProduct.stock) return;
-//     const p = { ...newProduct, id: Date.now(), image: "📦", status: Number(newProduct.stock) === 0 ? "out" : "active", sold: 0, price: Number(newProduct.price), stock: Number(newProduct.stock) };
-//     setProducts(prev => [p, ...prev]);
-//     setNewProduct({ name: "", category: "Nutrients", price: "", stock: "", unit: "kg" });
-//     setShowAdd(false);
-//   };
-
-//   return (
-//     <div className="view-products">
-//       <div className="products-toolbar">
-//         <div className="search-box">
-//           <span>🔍</span>
-//           <input placeholder="Search products..." value={search} onChange={e => setSearch(e.target.value)} />
-//         </div>
-//         <div className="cat-filters">
-//           {CATEGORIES.map(c => (
-//             <button key={c} className={`cat-btn ${category === c ? "active" : ""}`} onClick={() => setCategory(c)}>{c}</button>
-//           ))}
-//         </div>
-//         <button className="add-btn" onClick={() => setShowAdd(true)}>＋ Add Product</button>
-//       </div>
-
-//       {showAdd && (
-//         <div className="add-product-form">
-//           <h3>Add New Product</h3>
-//           <div className="apf-grid">
-//             <div className="apf-field">
-//               <label>Product Name</label>
-//               <input value={newProduct.name} onChange={e => setNewProduct(p => ({ ...p, name: e.target.value }))} placeholder="e.g. DAP Fertilizer" />
-//             </div>
-//             <div className="apf-field">
-//               <label>Category</label>
-//               <select value={newProduct.category} onChange={e => setNewProduct(p => ({ ...p, category: e.target.value }))}>
-//                 {CATEGORIES.filter(c => c !== "All").map(c => <option key={c}>{c}</option>)}
-//               </select>
-//             </div>
-//             <div className="apf-field">
-//               <label>Price (₹)</label>
-//               <input type="number" value={newProduct.price} onChange={e => setNewProduct(p => ({ ...p, price: e.target.value }))} placeholder="0" />
-//             </div>
-//             <div className="apf-field">
-//               <label>Stock Quantity</label>
-//               <input type="number" value={newProduct.stock} onChange={e => setNewProduct(p => ({ ...p, stock: e.target.value }))} placeholder="0" />
-//             </div>
-//             <div className="apf-field">
-//               <label>Unit</label>
-//               <select value={newProduct.unit} onChange={e => setNewProduct(p => ({ ...p, unit: e.target.value }))}>
-//                 {["kg", "litre", "set", "packet", "bottle"].map(u => <option key={u}>{u}</option>)}
-//               </select>
-//             </div>
-//           </div>
-//           <div className="apf-actions">
-//             <button className="btn-save" onClick={addProduct}>Add Product</button>
-//             <button className="btn-cancel" onClick={() => setShowAdd(false)}>Cancel</button>
-//           </div>
-//         </div>
-//       )}
-
-//       <div className="products-table-wrap">
-//         <table className="products-table">
-//           <thead>
-//             <tr>
-//               <th>Product</th>
-//               <th>Category</th>
-//               <th>Price (₹)</th>
-//               <th>Stock</th>
-//               <th>Sold</th>
-//               <th>Status</th>
-//               <th>Actions</th>
-//             </tr>
-//           </thead>
-//           <tbody>
-//             {filtered.map(p => (
-//               <tr key={p.id}>
-//                 <td>
-//                   <div className="prod-name-cell">
-//                     <span className="prod-emoji">{p.image}</span>
-//                     <span>{p.name}</span>
-//                   </div>
-//                 </td>
-//                 <td><span className="cat-tag">{p.category}</span></td>
-//                 <td>
-//                   {editId === p.id
-//                     ? <input className="inline-edit" type="number" value={editData.price} onChange={e => setEditData(d => ({ ...d, price: e.target.value }))} />
-//                     : `₹${p.price}`}
-//                 </td>
-//                 <td>
-//                   {editId === p.id
-//                     ? <input className="inline-edit" type="number" value={editData.stock} onChange={e => setEditData(d => ({ ...d, stock: e.target.value }))} />
-//                     : `${p.stock} ${p.unit}`}
-//                 </td>
-//                 <td>{p.sold} {p.unit}</td>
-//                 <td><span className={`status-pill ${p.status}`}>{p.status === "out" ? "Out of Stock" : p.status === "low" ? "Low Stock" : "Active"}</span></td>
-//                 <td>
-//                   <div className="action-btns">
-//                     {editId === p.id
-//                       ? <>
-//                           <button className="ab-save" onClick={() => saveEdit(p.id)}>Save</button>
-//                           <button className="ab-cancel" onClick={() => setEditId(null)}>✕</button>
-//                         </>
-//                       : <>
-//                           <button className="ab-edit" onClick={() => startEdit(p)}>✏️ Edit</button>
-//                           <button className="ab-del" onClick={() => deleteProduct(p.id)}>🗑️</button>
-//                         </>}
-//                   </div>
-//                 </td>
-//               </tr>
-//             ))}
-//           </tbody>
-//         </table>
-//         {filtered.length === 0 && <div className="empty-state">No products found</div>}
-//       </div>
-//     </div>
-//   );
-// }
 
 
 

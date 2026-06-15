@@ -22,10 +22,27 @@ public class ShopProductsServiceImpl implements ShopProductsService {
 	public List<ShopProductsDTO> getShopProducts(Long shopId) {
 		List<ShopProducts> list=repo.findByShopsId(shopId);
 		
-		return list.stream()
-				.map(sp->modelMapper.map(sp, ShopProductsDTO.class))
-				.toList();
+		return list.stream().map(sp -> {
+
+	        ShopProductsDTO dto = new ShopProductsDTO();
+
+	        dto.setId(sp.getId());
+	        dto.setPrice(sp.getPrice());
+	        dto.setQuantity(sp.getQuantity());
+
+	        dto.setShopId(sp.getShops().getId());
+            
+	        dto.setShopname(sp.getShops().getShopName());
+
+	        dto.setProduct(
+	            modelMapper.map(sp.getProduct(), ProductDTO.class)
+	        );
+
+	        return dto;
+
+	    }).toList();
 	}
+	
 	@Override
 	public List<ShopProductsDTO> getShopProductsCategory(Long shopId, Category category) {
 List<ShopProducts> list =repo.findByShopsIdAndProductCategory(shopId, category);

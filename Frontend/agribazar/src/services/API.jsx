@@ -15,8 +15,9 @@ API.interceptors.request.use(
 
         if (
             token &&
-            !config.url.includes("/login") &&
-            !config.url.includes("/register")
+            !config.url.includes("/auth")
+            // !config.url.includes("/login") &&
+            // !config.url.includes("/register")
         ) {
             config.headers.Authorization = `Bearer ${token}`;
         }

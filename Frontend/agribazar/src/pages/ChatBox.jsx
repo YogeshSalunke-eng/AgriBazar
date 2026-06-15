@@ -13,9 +13,7 @@ const ChatBox = ({ productId, user }) => {
 
   const stompClient = useRef(null);
 
-// console.log("the sender is ", messages);
 
-  // auto scroll
   useEffect(() => {
 
     chatEndRef.current?.scrollIntoView({
@@ -24,7 +22,6 @@ const ChatBox = ({ productId, user }) => {
 
   }, [messages]);
 
-  // load old messages
   const loadMessages = async () => {
 
     if (!productId) return;
@@ -46,7 +43,6 @@ const ChatBox = ({ productId, user }) => {
     }
   };
 
-  // load old chat when product changes
   useEffect(() => {
 
     loadMessages();
@@ -54,7 +50,7 @@ const ChatBox = ({ productId, user }) => {
   }, [productId]);
  
   useEffect(() => {
-
+ console.log("the product id is", productId)
     if (!productId) return;
     const socket = new SockJS(
       import.meta.env.VITE_WS_URL
@@ -62,7 +58,6 @@ const ChatBox = ({ productId, user }) => {
 
     const client = Stomp.over(socket);
 
-    // disable logs
     client.debug = () => {};
 
     client.connect({}, () => {
@@ -148,7 +143,6 @@ const ChatBox = ({ productId, user }) => {
 
     <div className="chat-box">
 
-      <h4>Chat with other farmers about this product</h4>
 
       <div className="chat-messages">
 

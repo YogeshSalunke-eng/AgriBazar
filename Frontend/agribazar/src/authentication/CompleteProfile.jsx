@@ -5,6 +5,8 @@ import { useNavigate, useLocation } from "react-router-dom";
 
 const CompleteProfile = () => {
   const [name, setName] = useState("");
+  const[shopAddress,setShopAddress]=useState(" ");
+  const[shopName,setShopName]=useState(" ");
   const [role, setRole] = useState("ROLE_USER"); 
   const [villageName, setVillageName] = useState("");
   const [selectedShops, setSelectedShops] = useState([]); 
@@ -51,15 +53,10 @@ const seller = role === "ROLE_SELLER";
         name,
         role, 
         villageName,
-      });
-      if(role === "ROLE_SELLER") {
-
-   await API.post("/shops/create", {
-      email,
-      shopName,
+      name : shopName,
       shopAddress
    });
-}
+
 
       if (response.status === 200) {
         navigate("/login");
@@ -139,8 +136,8 @@ const seller = role === "ROLE_SELLER";
           <input
             type="text"
             placeholder="Enter your shopname"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={shopName}
+            onChange={(e) => setShopName(e.target.value)}
             required
           />
         </div>
@@ -150,8 +147,8 @@ const seller = role === "ROLE_SELLER";
           <input
             type="text"
             placeholder="Enter your shop address"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={shopAddress}
+            onChange={(e) => setShopAddress(e.target.value)}
             required
           />
         </div>

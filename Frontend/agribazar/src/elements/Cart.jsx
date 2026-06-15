@@ -12,7 +12,6 @@ const Cart = () => {
       try {
         const res = await API.get("/api/cart/getcart");
         const items = res.data.items || [];
-        console.log("the originl ata is", items)
         const formattedItems = items.map((item) => ({
           id: item.id,
           name: item.productName,

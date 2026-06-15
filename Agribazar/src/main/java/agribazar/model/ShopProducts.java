@@ -33,6 +33,5 @@ public class ShopProducts {
 	private int quantity;
 	private String price;
 	@OneToOne
-	@JsonIgnore
     private Chat chat;
 }

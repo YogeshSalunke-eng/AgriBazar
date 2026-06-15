@@ -2,6 +2,8 @@ package agribazar.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -27,5 +29,6 @@ private Long id;
 	@OneToMany(mappedBy = "cart", cascade = CascadeType.ALL,fetch = FetchType.EAGER)
 private List<CartItem> items;
 @OneToOne
+@JsonIgnore
 private User user;
 }

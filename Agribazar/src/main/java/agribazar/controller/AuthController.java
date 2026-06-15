@@ -78,10 +78,6 @@ private UserRepository userRepository;
 
 	    return ResponseEntity.ok(res); 
 	}
-@GetMapping("/me")
-	public ResponseEntity<UserRequestDTO> getcurrentUser(){
-		return ResponseEntity.ok(userService.getUser());
-	}
-	
+    
 
 }

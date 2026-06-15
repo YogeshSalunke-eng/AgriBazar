@@ -1,13 +1,10 @@
 package agribazar.serviceimpl;
 
-import java.net.Authenticator.RequestorType;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.stereotype.Service;
-
 import agribazar.dtos.*;
 import agribazar.model.*;
 import agribazar.repository.*;
@@ -74,7 +71,7 @@ public class CartServiceImpl implements CartService {
             dto.setProductName(ci.getShopProducts().getProduct().getName());
             dto.setImageUrl(ci.getShopProducts().getProduct().getImageUrl());
             dto.setPrice(ci.getShopProducts().getPrice());
-            dto.setShopname(ci.getShopProducts().getShops().getName());
+            dto.setShopname(ci.getShopProducts().getShops().getShopName());
             dto.setShopProductId(ci.getShopProducts().getId());
             dto.setCartId(ci.getCart().getId());
             return dto;

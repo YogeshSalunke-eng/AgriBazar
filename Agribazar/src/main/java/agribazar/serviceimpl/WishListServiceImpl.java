@@ -62,7 +62,7 @@ public class WishListServiceImpl implements WishListService {
             dto.setProductName(w.getShopProduct().getProduct().getName());
             dto.setImageUrl(w.getShopProduct().getProduct().getImageUrl());
             dto.setPrice(w.getShopProduct().getPrice());
-            dto.setShopName(w.getShopProduct().getShops().getName());
+            dto.setShopName(w.getShopProduct().getShops().getShopName());
             dto.setDescription(w.getShopProduct().getProduct().getDescription());
             dto.setShopProductId(w.getShopProduct().getId());
             dto.setWishListId(w.getWishlist().getId());

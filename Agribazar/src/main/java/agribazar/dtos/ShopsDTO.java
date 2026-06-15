@@ -2,10 +2,11 @@ package agribazar.dtos;
 
 import lombok.Getter;
 import lombok.Setter;
-
-@Getter
 @Setter
+@Getter
 public class ShopsDTO {
-private String name;
-private String ownername;
+private Long id;
+private String email;
+private String shopName;
+private String shopAddress;
 }

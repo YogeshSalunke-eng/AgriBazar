@@ -1,23 +1,28 @@
-
+/* ── Productdetails.css ─────────────────────────────────────
+   All original styles kept exactly.
+   Added: .chat-panel, .chat-toggle-bar, .toggle-btn
+   ──────────────────────────────────────────────────────────── */
 
 .product-details-container {
-height: 100vh;
+  height: 100vh;
   background-color: #f5f7fa;
-padding: 20px;
+  padding: 20px;
 }
-.shopname{
+
+.shopname {
   display: flex;
   justify-content: center;
   margin-bottom: 40px;
   color: green;
 }
+
 .back-btn {
   padding: 8px 15px;
   cursor: pointer;
   border-radius: 5px;
 }
 
-.products-section{
+.products-section {
   display: flex;
   flex-direction: row;
 }
@@ -52,7 +57,8 @@ padding: 20px;
   color: green;
   font-weight: bold;
 }
-.category,.crop{
+
+.category, .crop {
   font-size: 20px;
 }
 
@@ -61,28 +67,90 @@ padding: 20px;
   color: #555;
   font-size: 17px;
 }
-.btn-section{
+
+.btn-section {
   display: flex;
 }
 
 .add-cart-btn {
   margin-top: 20px;
   padding: 10px 20px;
-  background:orange;
+  background: orange;
   color: white;
   border: none;
   cursor: pointer;
   border-radius: 5px;
 }
 
-
 .buy-now-btn {
   margin-top: 20px;
   padding: 10px 20px;
-  background:green;
-  color:white;
+  background: green;
+  color: white;
   border: none;
   cursor: pointer;
   border-radius: 5px;
   margin-left: 20px;
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-toggle-bar {
+  display: flex;
+  background: #eaf3de;
+  border: 0.5px solid #c0dd97;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.toggle-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #3b6d11;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  border-bottom: 2px solid transparent;
+}
+
+.toggle-btn:hover {
+  background: rgba(59, 109, 17, 0.08);
+}
+
+.toggle-btn.active {
+  background: #ffffff;
+  color: #1a3d0a;
+  font-weight: 700;
+  border-bottom: 2px solid #3b6d11;
+}
+
+/* AI button gets a slightly different active accent */
+.toggle-btn.ai-btn.active {
+  border-bottom-color: #2d5c14;
+  color: #1a3d0a;
+}
+
+.toggle-icon {
+  font-size: 16px;
+}
+
+/* Make sure ChatBox and AIChatBox connect flush to the toggle bar */
+.chat-panel .chat-box,
+.chat-panel .ai-chat-box {
+  border-top: none;
+  border-radius: 0 0 12px 12px;
 }

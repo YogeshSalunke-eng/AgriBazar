@@ -22,7 +22,7 @@ const [showProfile, setShowProfile] = useState(false);
 const [user, setUser] = useState(null);
 
 useEffect(() => {
-    API.get("/auth/me")
+    API.get("/chat/me")
       .then(res => setUser(res.data))
       .catch(err => console.log(err));
 

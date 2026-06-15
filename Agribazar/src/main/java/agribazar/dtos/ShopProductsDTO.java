@@ -1,5 +1,6 @@
 package agribazar.dtos;
 
+import agribazar.model.Shops;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,10 +14,10 @@ import lombok.Setter;
 public class ShopProductsDTO {
 private int productId;
 private Long id;
-private int shopId;
+private Long shopId;
 private String price;
 private int quantity;
 private ProductDTO product;
-private ShopsDTO shops;
+private String shopname;
 
 }

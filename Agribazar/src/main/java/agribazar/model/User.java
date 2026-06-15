@@ -26,6 +26,7 @@ private String villageName;
 private Cart cart;
 @OneToOne(mappedBy = "user",cascade = CascadeType.ALL)
 private WishList wishList;
+@JsonIgnore
 @OneToOne(mappedBy = "owner",cascade = CascadeType.ALL)
 private Shops shop;
 @OneToMany(mappedBy = "sender")

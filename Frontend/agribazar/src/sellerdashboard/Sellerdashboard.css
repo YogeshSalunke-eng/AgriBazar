@@ -874,3 +874,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); }
   .sd-main { margin-left: 200px; }
   .account-sections { grid-template-columns: 1fr; }
 }
+.shop-avatar{
+height: 20px;
+width: 20px;
+}

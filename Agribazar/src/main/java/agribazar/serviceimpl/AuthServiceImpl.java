@@ -11,12 +11,16 @@ import agribazar.dtos.LoginResponse;
 import agribazar.dtos.UserDto;
 import agribazar.exception.ResourceNotFoundException;
 import agribazar.model.Cart;
+import agribazar.model.Shops;
 import agribazar.model.User;
 import agribazar.model.WishList;
+import agribazar.repository.ShopsRepository;
 import agribazar.repository.UserRepository;
 
 @org.springframework.stereotype.Service
 public class AuthServiceImpl implements agribazar.service.AuthService {
+
+    private final ShopsRepository shopsRepository;
 	@org.springframework.beans.factory.annotation.Autowired
 	private JwtService jwtService;
 	private final PasswordEncoder passwordEncoder;
@@ -24,8 +28,9 @@ public class AuthServiceImpl implements agribazar.service.AuthService {
 	private UserRepository userRepository;
 	@org.springframework.beans.factory.annotation.Autowired
 	private AuthenticationManager authManager;
-	AuthServiceImpl(PasswordEncoder passwordEncoder) {
+	AuthServiceImpl(PasswordEncoder passwordEncoder, ShopsRepository shopsRepository) {
 		this.passwordEncoder = passwordEncoder;
+		this.shopsRepository = shopsRepository;
 	}
 
 	
@@ -46,7 +51,16 @@ public class AuthServiceImpl implements agribazar.service.AuthService {
 		user.setWishList(wishList);
 		wishList.setUser(user);
 		cart.setUser(user);
-		return userRepository.save(user);
+		User savedUser =  userRepository.save(user);
+	
+	if(dto.getRole().equals("ROLE_USER")) {
+		Shops shop=new Shops();
+		shop.setShopName(dto.getShopName());
+		shop.setShopAddress(dto.getShopAddress());
+		shop.setOwner(savedUser);shopsRepository.save(shop);
+		
+	}
+	return   savedUser;
 	}
 
 	@Override

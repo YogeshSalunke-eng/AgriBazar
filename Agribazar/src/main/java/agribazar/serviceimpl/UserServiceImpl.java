@@ -4,7 +4,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-
+import org.springframework.security.core.Authentication;
 import agribazar.model.User;
 import agribazar.dtos.UserRequestDTO;
 import agribazar.repository.UserRepository;
@@ -17,6 +17,14 @@ public class UserServiceImpl implements UserService{
 	private ModelMapper modelMapper;
 	@Override
 	public UserRequestDTO getUser() {
+		Authentication auth =
+		        SecurityContextHolder.getContext().getAuthentication();
+
+		System.out.println("AUTH = " + auth);
+
+		if(auth != null){
+		    System.out.println("NAME = " + auth.getName());
+		}
 		 String username=SecurityContextHolder
 				.getContext()
 				.getAuthentication()

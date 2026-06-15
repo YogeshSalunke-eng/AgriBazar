@@ -176,7 +176,8 @@ color: green;}
   display: flex;
   flex-direction: column;
   font-family: inherit;
-  width: 50%;
+  width: 100%;
+  height: 90%;
 }
 
 .chat-box h4 {

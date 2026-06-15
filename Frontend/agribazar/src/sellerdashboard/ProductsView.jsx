@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import "./SellerDashboard.css";
 import { useState } from 'react';
-const ProductsView = () => {
-    const [products, setProducts] = useState(PRODUCTS_DATA);
+import API from '../services/API';
+const ProductsView = ({shopId}) => {
+    const [products, setProducts] = useState([]);
     const [category, setCategory] = useState("All");
     const [search, setSearch] = useState("");
     const [editId, setEditId] = useState(null);
@@ -10,11 +11,17 @@ const ProductsView = () => {
     const [showAdd, setShowAdd] = useState(false);
     const [newProduct, setNewProduct] = useState({ name: "", category: "Nutrients", price: "", stock: "", unit: "kg" });
   
-    const filtered = products.filter(p =>
-      (category === "All" || p.category === category) &&
-      p.name.toLowerCase().includes(search.toLowerCase())
-    );
-  
+const CATEGORIES=["All","fungicides","herbicides","nutrients","insecticides","fertilizers","seeds"]
+    const filtered = products.filter((p) => {
+  const matchesCategory =
+    category === "All" ||
+    p.product?.category?.toLowerCase() === category.toLowerCase();
+
+  const matchesSearch =
+    p.product?.name?.toLowerCase().includes(search.toLowerCase());
+
+  return matchesCategory && matchesSearch;
+});
     const startEdit = (p) => { setEditId(p.id); setEditData({ price: p.price, stock: p.stock }); };
     const saveEdit = (id) => {
       setProducts(prev => prev.map(p => p.id === id
@@ -31,6 +38,28 @@ const ProductsView = () => {
       setShowAdd(false);
     };
   
+useEffect(()=>{
+  fetchproducts();
+},[shopId]);
+
+useEffect(() => {
+}, [products]);
+
+const fetchproducts=async()=>{
+    try{
+      const response = await API.get(`/api/shops/${shopId}/products`)
+      if(response.status===200){
+setProducts(response.data);
+
+      }
+    }
+    catch(err){
+console.log("the fetching prodducts errro from shops are", err);
+    }
+  }
+
+
+
     return (
       <div className="view-products">
         <div className="products-toolbar">
@@ -100,20 +129,24 @@ const ProductsView = () => {
                 <tr key={p.id}>
                   <td>
                     <div className="prod-name-cell">
-                      <span className="prod-emoji">{p.image}</span>
-                      <span>{p.name}</span>
+                      <span className="prod-emoji"> 
+                      <img
+          src={`https://agribazar-uploads.s3.ap-south-1.amazonaws.com/${p.product?.imageUrl}`}
+          className='shop-avatar'
+        /></span>
+                      <span>{p.product?.name}</span>
                     </div>
                   </td>
-                  <td><span className="cat-tag">{p.category}</span></td>
+                  <td><span className="cat-tag">{p.product?.category}</span></td>
                   <td>
                     {editId === p.id
                       ? <input className="inline-edit" type="number" value={editData.price} onChange={e => setEditData(d => ({ ...d, price: e.target.value }))} />
-                      : `₹${p.price}`}
+                      : `${p.price}`}
                   </td>
                   <td>
                     {editId === p.id
                       ? <input className="inline-edit" type="number" value={editData.stock} onChange={e => setEditData(d => ({ ...d, stock: e.target.value }))} />
-                      : `${p.stock} ${p.unit}`}
+                      : `${p.quantity}`}
                   </td>
                   <td>{p.sold} {p.unit}</td>
                   <td><span className={`status-pill ${p.status}`}>{p.status === "out" ? "Out of Stock" : p.status === "low" ? "Low Stock" : "Active"}</span></td>
