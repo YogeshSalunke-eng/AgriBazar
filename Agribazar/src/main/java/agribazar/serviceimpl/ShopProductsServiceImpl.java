@@ -29,9 +29,8 @@ public class ShopProductsServiceImpl implements ShopProductsService {
 	        dto.setId(sp.getId());
 	        dto.setPrice(sp.getPrice());
 	        dto.setQuantity(sp.getQuantity());
-
 	        dto.setShopId(sp.getShops().getId());
-            
+            dto.setProductId(sp.getProduct().getId());
 	        dto.setShopname(sp.getShops().getShopName());
 
 	        dto.setProduct(

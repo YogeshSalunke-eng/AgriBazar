@@ -14,7 +14,6 @@ import UserDashboard from './dashboard/UserDashboard';
 import ProductDashboard from './dashboard/ProductDashboard';
 import Trackorder from './elements/Trackorder';
 import SellerDashboard from './sellerdashboard/SellerDashboard';
-import ChatBoat from './authentication/ChatBoat';
 function App() {
   return (
 

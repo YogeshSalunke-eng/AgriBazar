@@ -41,7 +41,7 @@ useEffect(() => {
 }, []);
 
   return (
-      <div className="navbar-1 d-flex w-100 justify-content-between align-items-center">
+      <div className="navbar-1">
         <div className="navbar-left">
           <img src={agribazarlogo} alt="agribazar" className="agrilogo"/>
           

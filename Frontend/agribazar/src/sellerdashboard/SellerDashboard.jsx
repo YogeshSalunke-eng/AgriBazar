@@ -35,30 +35,12 @@ const ORDERS_DATA = [
 
 const CATEGORIES = ["All", "Nutrients", "Fungicides", "Pesticides", "herbicides", "insecisides", "seeds"];
 
-
-
-
-function StatCard({ icon, label, value, sub, color }) {
-  return (
-    <div className="stat-card" style={{ "--accent": color }}>
-      <div className="stat-icon">{icon}</div>
-      <div className="stat-body">
-        <div className="stat-value">{value}</div>
-        <div className="stat-label">{label}</div>
-        {sub && <div className="stat-sub">{sub}</div>}
-      </div>
-      <div className="stat-bar" />
-    </div>
-  );
-}
-
-
 export default function SellerDashboard() {
   const [activeShop, setActiveShop] = useState(1);
   const [activeTab, setActiveTab] = useState("overview");
   const[user,setUser]=useState("");
   const[shop,setShop]=useState("");
-
+ const navigate=useNavigate();
 
    useEffect(() => {
     API.get("/chat/me")

@@ -9,5 +9,6 @@ import agribazar.model.ShopProducts;
 
 public interface ShopProductsRepository extends JpaRepository<ShopProducts,Long> {
 public List<ShopProducts>findByShopsId(Long shopId);
+List<ShopProducts> findByProductId(Long id);
 public List<ShopProducts>findByShopsIdAndProductCategory(Long shopId,Category category);
 }

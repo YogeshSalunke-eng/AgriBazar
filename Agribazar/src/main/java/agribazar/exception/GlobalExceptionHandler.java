@@ -43,4 +43,15 @@ public class GlobalExceptionHandler {
 
 		return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
+	
+	@ExceptionHandler(RuntimeException.class)
+	public ResponseEntity<String> handleRuntimeException(
+	        RuntimeException ex) {
+
+	    return ResponseEntity
+	            .badRequest()
+	            .body(ex.getMessage());
+	}
+	
+	
 }

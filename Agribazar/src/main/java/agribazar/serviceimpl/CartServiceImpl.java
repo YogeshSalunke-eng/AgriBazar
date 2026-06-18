@@ -27,9 +27,13 @@ public class CartServiceImpl implements CartService {
     public void addToCart(CartItemRequestDTO itemrequest, Long userId) {
     	if (itemrequest.getQuantity() <= 0) {
             throw new IllegalArgumentException("Quantity must be positive");
-        }
+         }
     	 ShopProducts sp = shopProductsRepo.findById(itemrequest.getShopProductId())
     	            .orElseThrow(() -> new RuntimeException("Product not found"));
+    	 
+    	 if (sp.getQuantity() < itemrequest.getQuantity()) {
+    		    throw new RuntimeException("Insufficient stock");
+    		}
 
         Cart cart = cartRepo.findByUserId(userId)
                 .orElseThrow(() -> new RuntimeException("Cart not found"));
@@ -38,25 +42,54 @@ public class CartServiceImpl implements CartService {
             .findByCartIdAndShopProductsId(cart.getId(),
             		itemrequest.getShopProductId())
             .orElse(null);   
-    if(existing!=null) {
-    	existing.setQuantity(existing.getQuantity()+1);
-    	
-      cartItemRepo.save(existing);	
+    if(existing != null) {
+
+        existing.setQuantity(
+            existing.getQuantity() + itemrequest.getQuantity()
+        );
+
+        sp.setQuantity(
+            sp.getQuantity() - itemrequest.getQuantity()
+        );
+
+        cartItemRepo.save(existing);
     }
     else {
-    	CartItem item = new CartItem();
-    	item.setCart(cart);
-    	item.setQuantity(itemrequest.getQuantity());
-    	item.setShopProducts(sp);
-    	cart.getItems().add(item);
+
+        CartItem item = new CartItem();
+        item.setCart(cart);
+        item.setShopProducts(sp);
+        item.setQuantity(itemrequest.getQuantity());
+   
+        sp.setQuantity(
+            sp.getQuantity() - itemrequest.getQuantity()
+        );
+
+        cartItemRepo.save(item);
+    }
+
+    shopProductsRepo.save(sp);
+
     }
        
   
-    }
+    
     @Override
   
     public void removeFromCart(Long cartId, Long shopProductId) {
-        cartItemRepo.deleteItem(cartId, shopProductId);
+    	CartItem item = cartItemRepo
+    	        .findByCartIdAndShopProductsId(cartId, shopProductId)
+    	        .orElseThrow();
+
+    	ShopProducts sp = item.getShopProducts();
+
+    	sp.setQuantity(
+    	    sp.getQuantity() + item.getQuantity()
+    	);
+
+    	cartItemRepo.delete(item);
+    	shopProductsRepo.save(sp);
+
     }
 
     @Override

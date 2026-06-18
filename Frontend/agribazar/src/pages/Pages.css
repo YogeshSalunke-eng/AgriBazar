@@ -218,6 +218,18 @@ color: green;}
   overflow: hidden;
   margin-bottom: 0;  
 }
+.other-message{
+  background: white;
+    width: 355px;
+  border-radius: 15px 15px 15px 0;
+}
+.user-message{
+  position: relative;
+  left: 40px;
+  width: 350px;
+  background: #dcf8c6;
+  border-radius: 15px 15px 0 15px;
+}
 
 .upper-portion {
   display: flex;

@@ -1,10 +1,16 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import API from "../services/API";
+import styles from "./AIChatBox.module.css";
 
-const AIChatBox = () => {
+const AIChatBox = ({product,shopProductId}) => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
-
+ const messagesEndRef=useRef(null);
+ useEffect(()=>{
+  messagesEndRef.current?.scrollIntoView({
+    behavior:"smooth",
+  });
+ },[messages]);
   const sendMessage = async () => {
     if (!input.trim()) return;
 
@@ -18,10 +24,9 @@ const AIChatBox = () => {
     setInput("");
 
     try {
-      const res = await API.get("/aichat", {
-        params: {
-          message: userText,
-        },
+      const res = await API.post("/aichat", {
+          messsage: userText,
+          shopProductId:shopProductId,
       });
 
       setMessages((prev) => [
@@ -37,9 +42,9 @@ const AIChatBox = () => {
   };
 
   return (
-  <div className="chat-box">
+  <div className={styles.chatBox}>
 
-    <div className="chat-messages">
+    <div className={styles.chatMessages}>
 
       {messages.length === 0 ? (
         <p>No messages yet</p>
@@ -47,11 +52,14 @@ const AIChatBox = () => {
         messages.map((msg, index) => (
           <div
             key={index}
-            className="chat-msg"
-          >
-            <div className="upper-portion">
+className={`${styles.chatMsg} ${
+    msg.sender === "user"
+      ? styles.userMessage
+      : styles.otherMessage
+  }`}          >
+            <div className={styles.upperPortion}>
 
-              <p className="chat-username">
+              <p className={styles.chatUsername}>
                 {msg.sender === "user"
                   ? "You"
                   : "Agri AI"}
@@ -59,20 +67,20 @@ const AIChatBox = () => {
 
             </div>
 
-            <p className="chat-content">
+            <p className={styles.chatContent}>
               {msg.text}
             </p>
 
           </div>
         ))
       )}
-
+    <div ref={messagesEndRef}></div>
     </div>
 
-    <div className="chat-input-box">
+    <div className={styles.chatInputBox}>
 
       <input
-        className="chat-input"
+        className={styles.chatInput}
         placeholder="Ask AI about this product..."
         value={input}
         onChange={(e) =>
@@ -85,7 +93,7 @@ const AIChatBox = () => {
         }}
       />
 
-      <button
+      <button className={styles.sendBtn}
         onClick={sendMessage}
       >
         Send

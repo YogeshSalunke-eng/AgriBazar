@@ -13,7 +13,6 @@ const ChatBox = ({ productId, user }) => {
 
   const stompClient = useRef(null);
 
-
   useEffect(() => {
 
     chatEndRef.current?.scrollIntoView({
@@ -50,7 +49,6 @@ const ChatBox = ({ productId, user }) => {
   }, [productId]);
  
   useEffect(() => {
- console.log("the product id is", productId)
     if (!productId) return;
     const socket = new SockJS(
       import.meta.env.VITE_WS_URL
@@ -139,6 +137,7 @@ const ChatBox = ({ productId, user }) => {
     setContent("");
   };
 
+
   return (
 
     <div className="chat-box">
@@ -156,8 +155,11 @@ const ChatBox = ({ productId, user }) => {
 
             <div
               key={msg.id}
-              className="chat-msg"
-            >
+className={`chat-msg ${
+    msg.senderName === user.name
+      ? "user-message"
+      : "other-message"
+  }`}            >
 
               <div className="upper-portion">
 

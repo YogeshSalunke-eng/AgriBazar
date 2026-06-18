@@ -23,9 +23,10 @@ const Productdetails = () => {
       .catch((err) => console.log(err));
   }, []);
   const product = productData.product;
-   
+
   return (
     <div className="product-details-container">
+      <div className="product-upper-portion">
       <button className="back-btn" onClick={() => navigate(-1)}>
         ← Back
       </button>
@@ -35,7 +36,7 @@ const Productdetails = () => {
           Product of {productData.shopname} <FaStore />
         </h1>
       </div>
-
+      </div>
       <div className="products-section">
         <div className="product-details-card">
           <img
@@ -89,7 +90,7 @@ const Productdetails = () => {
           {chatMode === "farmers" ? (
             <ChatBox productId={productData.productId} user={user} />
           ) : (
-            <AIChatBox product={product} productId={productData.productId} />
+            <AIChatBox product={product} shopProductId={productData.id}/>
           )}
         </div>
       </div>

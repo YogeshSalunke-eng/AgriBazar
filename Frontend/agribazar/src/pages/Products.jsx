@@ -149,7 +149,6 @@ console.log(error);
 }
 }
 
-
   useEffect(() => {
     applyFilters();
   }, [products, crop,brand,category, pricing,searchTerm]);

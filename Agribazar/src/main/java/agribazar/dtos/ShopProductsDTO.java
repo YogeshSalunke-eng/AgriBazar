@@ -12,7 +12,7 @@ import lombok.Setter;
 @Setter
 
 public class ShopProductsDTO {
-private int productId;
+private Long productId;
 private Long id;
 private Long shopId;
 private String price;
