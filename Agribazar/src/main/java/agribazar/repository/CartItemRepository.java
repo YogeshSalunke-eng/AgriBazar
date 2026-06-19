@@ -18,4 +18,10 @@ public interface CartItemRepository extends JpaRepository<CartItem, Long> {
     @Query("DELETE FROM CartItem c WHERE c.cart.id = :cartId AND c.shopProducts.id = :shopProductId")
     void deleteItem(@Param("cartId") Long cartId,
                     @Param("shopProductId") Long shopProductId);
+    
+    
+    @Modifying
+    @Transactional
+    @Query("DELETE FROM CartItem c WHERE c.cart.id = :cartId")
+    void deleteAllByCartId(@Param("cartId") Long cartId);
 }

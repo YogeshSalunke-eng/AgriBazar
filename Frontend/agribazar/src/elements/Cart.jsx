@@ -56,7 +56,6 @@ const Cart = () => {
   };
 
   
-
   const totalAmount = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
@@ -80,7 +79,20 @@ const removeItem = async (item) => {
     console.log("Error removing item:", error);
   }
 };
-
+const placeOrder=async()=>{
+  if (!totalAmount || totalAmount <= 0) {
+    alert("Cart is empty");
+    return;
+  }
+  try{
+  const place=await API.post("/orders/place");
+  alert(place.data);
+ setCartItems([]);
+}
+  catch(err){
+    console.log(err);
+  }
+}
 
 const handlePayment = async () => {
   if (!totalAmount || totalAmount <= 0) {
@@ -94,7 +106,6 @@ const amountInPaise = Math.round(totalAmount);
     amount: amountInPaise
   }
 });
-
     const order = res.data;
     const options = {
   key: import.meta.env.VITE_RAZORPAY_KEY_ID,
@@ -183,9 +194,15 @@ const amountInPaise = Math.round(totalAmount);
 
           <div className="cart-summary">
             <h3>Total: ₹{Math.floor(totalAmount)}</h3>
+            <div className="btn-section">
+              <button className="buy-btn" 
+              onClick={placeOrder}>
+                place order
+              </button>
             <button className="buy-btn"
             onClick={handlePayment}
-            >Buy Now</button>
+            >order and pay</button>
+          </div>
           </div>
         </>
       )}

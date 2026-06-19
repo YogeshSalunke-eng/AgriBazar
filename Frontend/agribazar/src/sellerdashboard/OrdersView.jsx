@@ -1,25 +1,98 @@
 import React from 'react'
 import "./SellerDashboard.css";
-import { useState } from 'react';
-const OrdersView = () => {
-  const [orders, setOrders] = useState(ORDERS_DATA);
+import { useState,useEffect} from 'react';
+import API from '../services/API';
+
+
+const OrdersView = ({shopId,ontotalorder}) => {
   const [filterStatus, setFilterStatus] = useState("all");
   const [search, setSearch] = useState("");
+  const [orders, setOrders] = useState([]);
 
-  const statusOptions = ["all", "processing", "shipped", "delivered", "cancelled"];
 
-  const filtered = orders.filter(o =>
-    (filterStatus === "all" || o.status === filterStatus) &&
-    (o.buyer.toLowerCase().includes(search.toLowerCase()) || o.id.toLowerCase().includes(search.toLowerCase()))
-  );
+const statusOptions = [
+  "all",
+  "placed",
+  "packed",
+  "delivered"
+];
 
-  const updateStatus = (id, status) => setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
+console.log("the shop id is", shopId)
+useEffect(() => {
+  fetchOrders();
+}, [shopId]);
 
+const fetchOrders = async () => {
+  try {
+    const res = await API.get(`/orders/shop/${shopId}`);
+    ontotalorder(res.data.length);
+    const formatted = res.data.map(order => ({
+      id: order.id,
+      buyer: order.customerName,
+      date: new Date(order.orderTime).toLocaleDateString(),
+      location: order.villageName,
+      product: order.items
+        .map(item => item.productName)
+        .join(", "),
+      qty: order.items.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      ),
+      unit: "items",
+      total: order.totalAmount,
+      status: order.status.toLowerCase()
+    }));
+
+    setOrders(formatted);
+  } catch (err) {
+    console.log(err);
+  }
+};
+console.log("the orders are",orders);
+
+  const filtered = orders.filter(
+  o =>
+    (filterStatus === "all" ||
+      o.status === filterStatus) &&
+    (
+      o.buyer
+        .toLowerCase()
+        .includes(search.toLowerCase()) ||
+      String(o.id)
+        .includes(search)
+    )
+);
+
+const updateStatus = async (
+  orderId,
+  status
+) => {
+  try {
+    await API.put(
+      `/orders/${orderId}/status`,
+      null,
+      {
+        params: {
+          status: status.toUpperCase()
+        }
+      }
+    );
+
+    setOrders(prev =>
+      prev.map(order =>
+        order.id === orderId
+          ? { ...order, status }
+          : order
+      )
+    );
+  } catch (err) {
+    console.log(err);
+  }
+};
   const counts = statusOptions.reduce((acc, s) => {
     acc[s] = s === "all" ? orders.length : orders.filter(o => o.status === s).length;
     return acc;
   }, {});
-
   return (
     <div className="view-orders">
       <div className="orders-toolbar">
@@ -59,15 +132,39 @@ const OrdersView = () => {
               <span className={`status-pill ${order.status}`}>{order.status}</span>
             </div>
             <div className="oc-actions">
-              {order.status === "processing" && (
-                <button className="oa-btn ship" onClick={() => updateStatus(order.id, "shipped")}>Mark Shipped</button>
-              )}
-              {order.status === "shipped" && (
-                <button className="oa-btn deliver" onClick={() => updateStatus(order.id, "delivered")}>Mark Delivered</button>
-              )}
-              {(order.status === "delivered" || order.status === "cancelled") && (
-                <span className="oa-done">{order.status === "delivered" ? "✓ Completed" : "✕ Cancelled"}</span>
-              )}
+              {order.status === "placed" && (
+  <button
+    className="oa-btn ship"
+    onClick={() =>
+      updateStatus(
+        order.id,
+        "packed"
+      )
+    }
+  >
+    Mark Packed
+  </button>
+)}
+
+{order.status === "packed" && (
+  <button
+    className="oa-btn deliver"
+    onClick={() =>
+      updateStatus(
+        order.id,
+        "delivered"
+      )
+    }
+  >
+    Mark Delivered
+  </button>
+)}
+
+{order.status === "delivered" && (
+  <span className="oa-done">
+    ✓ Completed
+  </span>
+)}
             </div>
           </div>
         ))}
@@ -77,93 +174,5 @@ const OrdersView = () => {
   );
 }
 
-function AccountView({ shop }) {
-  const [editing, setEditing] = useState(false);
-  const [info, setInfo] = useState({ name: shop.name, owner: shop.owner, location: shop.location, phone: "+91 98765 43210", email: "seller@agribazar.in", upi: "seller@upi", gst: "27AABCU9603R1ZX" });
-
-  return (
-    <div className="view-account">
-      <div className="account-hero">
-        <div className="account-avatar">{shop.name[0]}</div>
-        <div className="account-info">
-          <h2 className="account-shopname">{shop.name}</h2>
-          <p className="account-owner">Owned by {shop.owner}</p>
-          <div className="account-meta">
-            <span>📍 {shop.location}</span>
-            <span>📅 Joined {shop.joined}</span>
-            <span>⭐ {shop.rating} rating</span>
-          </div>
-        </div>
-        <button className="edit-profile-btn" onClick={() => setEditing(!editing)}>
-          {editing ? "Cancel" : "✏️ Edit Profile"}
-        </button>
-      </div>
-
-      <div className="account-sections">
-        <div className="acc-section">
-          <h3>Shop Information</h3>
-          <div className="acc-fields">
-            {[
-              { label: "Shop Name", key: "name", icon: "🏪" },
-              { label: "Owner Name", key: "owner", icon: "👤" },
-              { label: "Location", key: "location", icon: "📍" },
-              { label: "Phone", key: "phone", icon: "📞" },
-              { label: "Email", key: "email", icon: "📧" },
-            ].map(f => (
-              <div className="acc-field" key={f.key}>
-                <span className="af-icon">{f.icon}</span>
-                <div className="af-content">
-                  <div className="af-label">{f.label}</div>
-                  {editing
-                    ? <input className="af-input" value={info[f.key]} onChange={e => setInfo(i => ({ ...i, [f.key]: e.target.value }))} />
-                    : <div className="af-value">{info[f.key]}</div>}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="acc-section">
-          <h3>Payment & Business</h3>
-          <div className="acc-fields">
-            {[
-              { label: "UPI ID", key: "upi", icon: "💳" },
-              { label: "GST Number", key: "gst", icon: "🏛️" },
-            ].map(f => (
-              <div className="acc-field" key={f.key}>
-                <span className="af-icon">{f.icon}</span>
-                <div className="af-content">
-                  <div className="af-label">{f.label}</div>
-                  {editing
-                    ? <input className="af-input" value={info[f.key]} onChange={e => setInfo(i => ({ ...i, [f.key]: e.target.value }))} />
-                    : <div className="af-value">{info[f.key]}</div>}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="acc-stats-row">
-            <div className="acc-stat">
-              <div className="as-val">₹{(shop.totalSales / 1000).toFixed(1)}K</div>
-              <div className="as-lab">Total Revenue</div>
-            </div>
-            <div className="acc-stat">
-              <div className="as-val">{shop.orders}</div>
-              <div className="as-lab">Total Orders</div>
-            </div>
-            <div className="acc-stat">
-              <div className="as-val">{shop.rating} ⭐</div>
-              <div className="as-lab">Avg. Rating</div>
-            </div>
-          </div>
-
-          {editing && (
-            <button className="save-profile-btn" onClick={() => setEditing(false)}>Save Changes</button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default OrdersView

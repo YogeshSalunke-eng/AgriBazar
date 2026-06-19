@@ -69,22 +69,22 @@ useEffect(() => {
             </select>
           </div>
 
-          <div className="nav-item"
+          <div className="nav-item1"
           onClick={()=>navigate("/trackorder")}>
             <FaTruck />
             <span>{t("track_order")}</span>
           </div>
 
-          <div className="nav-item" onClick={()=>navigate("/wishlist")}>
+          <div className="nav-item1" onClick={()=>navigate("/wishlist")}>
             <FaHeart />
             <span>{t("wishlist")}</span>
           </div>
 
-<div className="nav-item" onClick={()=>navigate("/cart")}>
+<div className="nav-item1" onClick={()=>navigate("/cart")}>
             <FaShoppingCart />
             <span>{t("cart")}</span>
           </div>
-          <div className="nav-item">
+          <div className="nav-item1">
             <FaUser />
 <div className="login-section">
   <span onClick={() => setShowProfile(!showProfile)}>

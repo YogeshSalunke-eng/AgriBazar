@@ -3,35 +3,9 @@ import "./SellerDashboard.css";
 import { useNavigate} from "react-router-dom";
 import API from "../services/API";
 import ProductsView from "./ProductsView";
-const SHOPS = [
-  { id: 1, name: "Green Valley Agro Store", owner: "Ramesh Patil", location: "Pune, Maharashtra", joined: "Jan 2023", rating: 4.7, totalSales: 128400, orders: 342 },
-  { id: 2, name: "Krishi Bhandar", owner: "Suresh Deshmukh", location: "Nashik, Maharashtra", joined: "Mar 2022", rating: 4.5, totalSales: 95600, orders: 219 },
-  { id: 3, name: "Agro Vision", owner: "Priya Sharma", location: "Nagpur, Maharashtra", joined: "Jun 2023", rating: 4.8, totalSales: 203100, orders: 481 },
-  { id: 4, name: "Farm Fresh Hub", owner: "Anil Kumar", location: "Aurangabad, Maharashtra", joined: "Nov 2022", rating: 4.3, totalSales: 67200, orders: 154 },
-  { id: 5, name: "Kisaan Seva Kendra", owner: "Meena Jadhav", location: "Kolhapur, Maharashtra", joined: "Aug 2021", rating: 4.9, totalSales: 312750, orders: 703 },
-  { id: 6, name: "Dharti Agro Mart", owner: "Vijay Bhosale", location: "Solapur, Maharashtra", joined: "Feb 2023", rating: 4.6, totalSales: 88300, orders: 196 },
-];
-const PRODUCTS_DATA = [
-  { id: 1, name: "NPK 19-19-19 Fertilizer", category: "Nutrients", price: 480, stock: 250, unit: "kg", image: "🌿", status: "active", sold: 120 },
-  { id: 2, name: "Mancozeb 75% WP Fungicide", category: "Fungicides", price: 340, stock: 85, unit: "kg", image: "🍄", status: "active", sold: 60 },
-  { id: 3, name: "Chlorpyrifos 20% EC", category: "Pesticides", price: 520, stock: 12, unit: "litre", image: "🐛", status: "low", sold: 88 },
-  { id: 4, name: "Urea (46% N)", category: "Nutrients", price: 260, stock: 0, unit: "kg", image: "💊", status: "out", sold: 200 },
-  { id: 5, name: "Drip Irrigation Kit", category: "Equipment", price: 2800, stock: 30, unit: "set", image: "💧", status: "active", sold: 15 },
-  { id: 6, name: "Neem Oil Spray", category: "Organic", price: 180, stock: 150, unit: "litre", image: "🌱", status: "active", sold: 75 },
-  { id: 7, name: "Potassium Humate", category: "Nutrients", price: 390, stock: 8, unit: "kg", image: "🌾", status: "low", sold: 42 },
-  { id: 8, name: "Trichoderma Viride", category: "Bio-pesticides", price: 220, stock: 60, unit: "kg", image: "🦠", status: "active", sold: 38 },
-];
+import OverviewView from "./OverviewView";
+import OrdersView from "./OrdersView";
 
-const ORDERS_DATA = [
-  { id: "ORD-2841", buyer: "Mahesh Kale", product: "NPK 19-19-19 Fertilizer", qty: 10, unit: "kg", total: 4800, date: "12 May 2025", status: "delivered", location: "Pune" },
-  { id: "ORD-2840", buyer: "Santosh More", product: "Neem Oil Spray", qty: 5, unit: "litre", total: 900, date: "11 May 2025", status: "shipped", location: "Nashik" },
-  { id: "ORD-2839", buyer: "Kavita Nikam", product: "Mancozeb 75% WP", qty: 2, unit: "kg", total: 680, date: "11 May 2025", status: "processing", location: "Nagpur" },
-  { id: "ORD-2838", buyer: "Dinesh Yadav", product: "Drip Irrigation Kit", qty: 1, unit: "set", total: 2800, date: "10 May 2025", status: "delivered", location: "Aurangabad" },
-  { id: "ORD-2837", buyer: "Anita Pawar", product: "Trichoderma Viride", qty: 3, unit: "kg", total: 660, date: "09 May 2025", status: "cancelled", location: "Kolhapur" },
-  { id: "ORD-2836", buyer: "Ravi Gaikwad", product: "Chlorpyrifos 20% EC", qty: 4, unit: "litre", total: 2080, date: "08 May 2025", status: "delivered", location: "Solapur" },
-  { id: "ORD-2835", buyer: "Sunita Mane", product: "Urea (46% N)", qty: 20, unit: "kg", total: 5200, date: "07 May 2025", status: "shipped", location: "Pune" },
-  { id: "ORD-2834", buyer: "Prakash Shinde", product: "Potassium Humate", qty: 5, unit: "kg", total: 1950, date: "06 May 2025", status: "processing", location: "Nashik" },
-];
 
 const CATEGORIES = ["All", "Nutrients", "Fungicides", "Pesticides", "herbicides", "insecisides", "seeds"];
 
@@ -40,6 +14,7 @@ export default function SellerDashboard() {
   const [activeTab, setActiveTab] = useState("overview");
   const[user,setUser]=useState("");
   const[shop,setShop]=useState("");
+  const[totalorder,setTotalOrder]=useState("");
  const navigate=useNavigate();
 
    useEffect(() => {
@@ -54,11 +29,6 @@ useEffect(() => {
       .catch(err => console.log(err.response ?.data));
 
 }, [user]);
-
-console.log("the shop is",shop);
-
-
-
 
   const tabs = [
     { id: "overview", label: "Overview", icon: "⊞" },
@@ -85,7 +55,7 @@ console.log("the shop is",shop);
             >
               <span className="nav-icon">{tab.icon}</span>
               <span className="nav-label">{tab.label}</span>
-              {tab.id === "orders" && <span className="nav-badge">8</span>}
+              {tab.id === "orders" && <span className="nav-badge">{totalorder}</span>}
             </button>
           ))}
         </nav>
@@ -109,9 +79,7 @@ console.log("the shop is",shop);
         </div>
       </aside>
 
-      {/* Main content */}
       <main className="sd-main">
-        {/* Top header */}
         <header className="sd-header">
           <div className="header-left">
             <h1 className="shop-title">{shop.shopName}</h1>
@@ -134,7 +102,6 @@ console.log("the shop is",shop);
           </div>
         </header>
 
-        {/* Tab bar */}
         <div className="tab-bar">
           {tabs.map(tab => (
             <button
@@ -148,11 +115,13 @@ console.log("the shop is",shop);
         </div>
 
         <div className="sd-content">
-          {/* {activeTab === "overview" && <OverviewView shop={shop} />} */}
           {activeTab === "products" && <ProductsView shopId={shop.id}/>}
-          {/* {activeTab === "orders" && <OrdersView />}
-          {activeTab === "account" && <AccountView shop={shop} />} */}
+          {activeTab === "orders" && <OrdersView shopId={shop.id} ontotalorder={setTotalOrder}/>}
+          {/* {activeTab === "account" && <AccountView shop={shop} />}
+         {activeTab === "overview" && <OverviewView shop={shop} />} */}
+
         </div>
+
       </main>
     </div>
   );

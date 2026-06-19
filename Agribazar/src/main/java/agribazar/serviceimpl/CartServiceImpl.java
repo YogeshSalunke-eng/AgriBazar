@@ -75,8 +75,8 @@ public class CartServiceImpl implements CartService {
   
     
     @Override
-  
-    public void removeFromCart(Long cartId, Long shopProductId) {
+  @Transactional
+  public void removeFromCart(Long cartId, Long shopProductId) {
     	CartItem item = cartItemRepo
     	        .findByCartIdAndShopProductsId(cartId, shopProductId)
     	        .orElseThrow();
@@ -87,8 +87,10 @@ public class CartServiceImpl implements CartService {
     	    sp.getQuantity() + item.getQuantity()
     	);
 
-    	cartItemRepo.delete(item);
-    	shopProductsRepo.save(sp);
+    	cartItemRepo.deleteItem(cartId, shopProductId);
+
+        System.out.println("Custom delete executed");
+        shopProductsRepo.save(sp);
 
     }
 

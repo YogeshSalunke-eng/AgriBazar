@@ -12,6 +12,7 @@ import agribazar.model.OrderStatus;
 import agribazar.model.Shops;
 import agribazar.model.User;
 import agribazar.service.OrderService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import agribazar.repository.OrderItemRepository;
 import agribazar.repository.OrderRepository;
@@ -28,6 +29,7 @@ public class OrderServiceImpl implements OrderService {
     private final CartItemRepository cartItemRepo;
     private final UserRepository userRepo;
 	@Override
+	@Transactional
 	public void placeOrder(Long userId) {
 		User user = userRepo.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
@@ -66,8 +68,9 @@ public class OrderServiceImpl implements OrderService {
          orderItem.setQuantity(item.getQuantity());
          orderItem.setShopProducts(item.getShopProducts());
          orderItemRepo.save(orderItem);
+
         }
-        cartItemRepo.deleteAll();
+        cartItemRepo.deleteAllByCartId(cart.getId());
 	}
 
 	@Override
@@ -123,14 +126,14 @@ OrderResponseDTO dto=new  OrderResponseDTO();
 		List<Order> orders=orderRepo.findByShopId(shopId);
 		return orders.stream().map(order->{
 				OrderResponseDTO dto=new OrderResponseDTO();
+				dto.setId(order.getId());
 				dto.setCustomerName(order.getCustomer().getName());
 				dto.setCustomerEmail(
                         order.getCustomer().getEmail());
-
+                dto.setVillageName(order.getCustomer().getVillageName());
                 dto.setStatus(order.getStatus());                        	
 				dto.setTotalAmount(
                         order.getTotalAmount());
-
                 dto.setOrderTime(order.getOrderTime());
                 
                 List<OrderItemDTO> itemDTOs= orderItemRepo.findByOrderId(order.getId())

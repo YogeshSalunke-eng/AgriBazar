@@ -11,9 +11,11 @@ import java.util.List;
 public class OrderResponseDTO {
 private OrderStatus status;
 private String shopName;
+private Long id;
 private String customerName;
 private Integer totalAmount;
 private LocalDateTime orderTime;
 private String customerEmail;
 private List<OrderItemDTO> items;
+private String villageName;
 }

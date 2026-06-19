@@ -221,8 +221,18 @@
 }
 
 .cart-summary {
-  margin-top: 40px;
-  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items:flex-end; 
+  justify-content: right;
+  margin-top: 10px;
+  width: 100%;
+}
+
+
+.btn-section {
+  display: flex;
+  gap: 10px;
 }
 
 .buy-btn {

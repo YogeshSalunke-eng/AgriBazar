@@ -84,7 +84,7 @@
   cursor: pointer;
 }
 
-.nav-item {
+.nav-item1 {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -105,9 +105,9 @@
 
 
 
-.nav-item:hover {
+.nav-item1:hover {
   color: #1b7f3b;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 550;
 }
 
